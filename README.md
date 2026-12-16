@@ -2,6 +2,16 @@
 
 I built this lab to practice what happens after a suspicious sign-in gets flagged. You start with raw sign-in logs, follow an alert into a timeline, and decide whether to keep investigating, close the case, or escalate it. The accounts, sign-ins, and email reports are all fictional. The app runs locally with Streamlit and SQLite.
 
+## Dashboard preview
+
+**Alert queue.** The sample logs generate one alert for Alex's account.
+
+![Sign-in Alert Queue showing 21 sign-ins, six email events, and one new alert](alert-queue.png)
+
+**Investigation timeline.** Open the alert to see the phishing report, three failed sign-ins, and the successful sign-in in order.
+
+![Investigation timeline showing Alex's phishing report followed by three failures and a successful sign-in](investigation-timeline.png)
+
 ## Run it locally
 
 Open a terminal in the project folder with Python 3.10 or later. Run these commands, then open [the dashboard](http://127.0.0.1:8502) in your browser.
