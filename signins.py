@@ -27,6 +27,23 @@ CREATE TABLE IF NOT EXISTS alerts (
     trigger_event_id TEXT NOT NULL REFERENCES signins(event_id),
     status TEXT NOT NULL DEFAULT 'New'
 );
+CREATE TABLE IF NOT EXISTS case_activity (
+    activity_id INTEGER PRIMARY KEY,
+    alert_id TEXT NOT NULL REFERENCES alerts(alert_id),
+    occurred_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    kind TEXT NOT NULL CHECK(kind IN ('created', 'status_changed', 'decision', 'note', 'imported_decision')),
+    from_status TEXT,
+    to_status TEXT,
+    confidence TEXT,
+    note TEXT
+);
+CREATE INDEX IF NOT EXISTS case_activity_alert ON case_activity (alert_id, activity_id);
+CREATE TRIGGER IF NOT EXISTS record_alert_creation
+AFTER INSERT ON alerts
+BEGIN
+    INSERT INTO case_activity (alert_id, kind, to_status)
+    VALUES (NEW.alert_id, 'created', NEW.status);
+END;
 CREATE TABLE IF NOT EXISTS alert_evidence (
     alert_id TEXT NOT NULL REFERENCES alerts(alert_id),
     event_id TEXT NOT NULL REFERENCES signins(event_id),

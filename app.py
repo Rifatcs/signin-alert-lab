@@ -2,7 +2,10 @@ import sqlite3
 
 import streamlit as st
 
-from decisions import CONFIDENCE_LEVELS, STATUSES, initialize_decisions, read_decision, save_decision
+from decisions import (
+    CONFIDENCE_LEVELS, STATUSES, add_note, initialize_decisions,
+    read_activity, read_decision, save_decision,
+)
 from evaluation_page import show_evaluation
 from signins import FAILURE_THRESHOLD, RULE_ID, WINDOW, read_queue, replay
 
@@ -105,5 +108,50 @@ if submitted:
         st.error("The case decision could not be saved. Try again.")
     else:
         st.session_state["saved_alert"] = alert_id
+        st.rerun()
+
+
+st.subheader("Case activity history")
+st.caption("History is shown in the order actions were recorded. Times are in UTC.")
+if st.session_state.pop("noted_alert", None) == alert_id:
+    st.success("Analyst note saved.")
+
+for entry in read_activity(alert_id):
+    kind = entry["kind"]
+    time = entry["occurred_at"] or "Time unavailable"
+    if kind == "created":
+        label = "Alert created · New"
+    elif kind == "status_changed":
+        label = f"Status changed · {entry['from_status']} → {entry['to_status']}"
+    elif kind == "imported_decision":
+        label = f"Earlier saved decision · {entry['to_status']}"
+    elif kind == "decision":
+        label = f"Decision updated · {entry['to_status']}"
+    else:
+        label = "Analyst note"
+
+    if kind == "created":
+        st.write(f"**{label}** · {time}")
+        if entry["occurred_at"] is None:
+            st.caption("This alert existed before activity logging was enabled.")
+    else:
+        with st.expander(f"{label} · {time}", expanded=True):
+            if entry["confidence"]:
+                st.caption(f"Confidence: {entry['confidence']}")
+            st.text(entry["note"])
+
+with st.form(f"note_{alert_id}", clear_on_submit=True):
+    analyst_note = st.text_area("Analyst note", placeholder="What did you observe, verify, or follow up on?")
+    note_submitted = st.form_submit_button("Save analyst note")
+
+if note_submitted:
+    try:
+        add_note(alert_id, analyst_note)
+    except ValueError as error:
+        st.warning(str(error))
+    except sqlite3.Error:
+        st.error("The analyst note could not be saved. Try again.")
+    else:
+        st.session_state["noted_alert"] = alert_id
         st.rerun()
 

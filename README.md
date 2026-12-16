@@ -111,3 +111,9 @@ Select **Step-up holdout · 10 scenarios** in Evaluation. All four rule versions
 | Correctly quiet | 2 | 4 |
 
 Step-up removed false alerts ST-06 and ST-07. It also suppressed ST-01, an independently confirmed unauthorized sign-in whose telemetry recorded a successful challenge. A successful challenge verifies an authentication event. It does not establish that the person or activity was authorized. ST-08 still alerts because challenge evidence is missing. In these synthetic tests, the lower false-alert count came with a detection cost.
+
+## Case activity history
+
+Scroll below the case decision to see when the alert entered the queue, each status transition, decision reasoning and confidence, and standalone analyst notes. Use **Save analyst note** to record an observation without changing the status. The queue still shows the latest status. The history retains earlier entries in save order.
+
+New alerts record creation time automatically. For an existing database, the lab marks legacy creation times as unavailable and imports the last saved decision, when available. Earlier status changes cannot be reconstructed. Keep signins.sqlite3 when updating to preserve your notes and decisions.
