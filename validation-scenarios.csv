@@ -1,0 +1,11 @@
+scenario_id,account,scenario,truth,ground_truth
+"VA-01","va-01@example.test","Unauthorized use of a training-room workstation","Incident","The account owner was absent during the successful sign-in. The fictional investigation confirmed unauthorized use."
+"VA-02","va-02@example.test","Unauthorized use of a newly assigned tablet","Incident","The tablet was assigned exclusively to the account, but investigators confirmed someone else used it for the final sign-in."
+"VA-03","va-03@example.test","Unauthorized use after an old setup approval","Incident","A previous setup was verified. The account owner denied the later sign-in, and investigators confirmed unauthorized access."
+"VA-04","va-04@example.test","Unauthorized sign-in from an unregistered device","Incident","The account owner denied owning or using the device. The fictional investigation confirmed unauthorized access."
+"VA-05","va-05@example.test","Unauthorized session on an established laptop","Incident","The account owner confirmed the familiar laptop was used by someone without permission."
+"VA-06","va-06@example.test","Legitimate sign-in from a newly provisioned training workstation","Benign","The employee and training-room administrator confirmed the employee's authorized use and password mistakes."
+"VA-07","va-07@example.test","Legitimate setup of an assigned replacement tablet","Benign","IT assigned the tablet exclusively to the employee, who verified the failed attempts and final sign-in."
+"VA-08","va-08@example.test","Legitimate setup with incomplete verification","Benign","IT later confirmed the setup was legitimate. The detector had no verified setup timestamp when the sign-in occurred."
+"VA-09","va-09@example.test","Typing mistakes on an established laptop","Benign","The account owner confirmed the failed attempts and successful sign-in on their assigned laptop."
+"VA-10","va-10@example.test","New device succeeds after two attempts fail","Benign","The account owner confirmed the two mistakes and the final sign-in from a new personal tablet."

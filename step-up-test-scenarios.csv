@@ -1,0 +1,11 @@
+scenario_id,account,scenario,truth,ground_truth
+"ST-01","st-01@example.test","Shared device, verified challenge during unauthorized use","Incident","The owner reported an unauthorized shared-workstation session even though the sign-in had a verified challenge."
+"ST-02","st-02@example.test","Unauthorized shared-device sign-in without verification","Incident","The account owner denied using the shared workstation."
+"ST-03","st-03@example.test","Unauthorized shared-device sign-in after setup expires","Incident","An earlier setup was approved, but the owner denied the later session."
+"ST-04","st-04@example.test","Unauthorized sign-in with unknown device assignment","Incident","The account owner denied the session. Asset inventory had no confirmed assignment."
+"ST-05","st-05@example.test","Unauthorized sign-in on a newly assigned device","Incident","The owner confirmed the new assignment and denied the subsequent sign-in."
+"ST-06","st-06@example.test","Verified employee session at a shared help desk","Benign","The employee confirmed using the shared station for an approved support task."
+"ST-07","st-07@example.test","Verified employee session at the setup cutoff","Benign","The employee confirmed the shared workstation sign-in exactly ten minutes after setup."
+"ST-08","st-08@example.test","Legitimate shared-device sign-in with missing challenge telemetry","Benign","The employee confirmed the session, but the sign-in logs lacked a verified challenge."
+"ST-09","st-09@example.test","Legitimate sign-in on an assigned replacement device","Benign","The employee and IT confirmed the assignment and sign-in."
+"ST-10","st-10@example.test","Legitimate retry on a familiar device","Benign","The employee confirmed mistyping the password and signing in on the usual device."

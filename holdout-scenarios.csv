@@ -1,0 +1,11 @@
+scenario_id,account,scenario,truth,ground_truth
+"HO-01","ho-01@example.test","Unrecognized tablet after four failures","Incident","The account owner denied the tablet sign-in. The fictional investigation confirmed unauthorized access."
+"HO-02","ho-02@example.test","Unauthorized sign-in after setup evidence expires","Incident","The owner confirmed an earlier device setup, but denied the later sign-in. The investigation confirmed unauthorized access."
+"HO-03","ho-03@example.test","Unauthorized use just after verified setup","Incident","IT verified provisioning of a shared workstation for the account. A different person used it without authorization minutes later."
+"HO-04","ho-04@example.test","Unauthorized sign-in on a familiar device","Incident","The owner verified that their usual laptop was used by someone else without authorization."
+"HO-05","ho-05@example.test","New device succeeds after two failures","Incident","The account owner denied the new-device sign-in, which the fictional investigation confirmed was unauthorized."
+"HO-06","ho-06@example.test","Verified setup during an employee laptop swap","Benign","IT verified the swap. The employee confirmed the failed attempts and eventual sign-in."
+"HO-07","ho-07@example.test","Approved workstation at the setup cutoff","Benign","The help desk and employee verified an approved workstation setup exactly 10 minutes before the successful sign-in."
+"HO-08","ho-08@example.test","Legitimate device change with no setup record","Benign","The user confirmed a legitimate sign-in from a borrowed device. No trusted setup record was available to the detector."
+"HO-09","ho-09@example.test","Failures followed by a success on the usual device","Benign","The user confirmed the failed attempts and successful sign-in on their usual laptop."
+"HO-10","ho-10@example.test","New device succeeds on the second attempt","Benign","The user confirmed one mistyped password and a legitimate sign-in on their home tablet."

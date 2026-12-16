@@ -1,0 +1,8 @@
+event_id,timestamp_utc,recipient,sender,subject,event_type
+M01,2026-12-15T13:44:00Z,alex@example.test,benefits@external.example.test,Benefits portal notice,DELIVERED
+M02,2026-12-15T13:51:00Z,alex@example.test,benefits@external.example.test,Benefits portal notice,PHISHING_REPORTED
+M03,2026-12-15T13:53:00Z,sam@example.test,notices@external.example.test,Unexpected payroll message,PHISHING_REPORTED
+M04,2026-12-15T12:30:00Z,alex@example.test,support@external.example.test,Unexpected support notice,PHISHING_REPORTED
+M05,2026-12-15T14:07:00Z,alex@example.test,billing@external.example.test,Unexpected billing notice,PHISHING_REPORTED
+M06,2026-12-15T13:55:00Z,alex@example.test,team@internal.example.test,Weekly team update,DELIVERED
+

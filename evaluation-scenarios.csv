@@ -1,0 +1,10 @@
+scenario_id,account,scenario,truth,ground_truth
+"EV-01","ev-01@example.test","Unfamiliar device after repeated failures","Incident","The fictional account owner confirmed that the final sign-in was unauthorized."
+"EV-02","ev-02@example.test","Three failures within the time window","Incident","The fictional investigation confirmed an unauthorized new-device sign-in at the end of the sequence."
+"EV-03","ev-03@example.test","Unauthorized use of a familiar device","Incident","The fictional owner confirmed someone else used their usual device."
+"EV-04","ev-04@example.test","Unauthorized sign-in without repeated failures","Incident","The fictional owner denied the final sign-in from the new device."
+"EV-05","ev-05@example.test","First sign-in has no device baseline","Incident","The fictional investigation confirmed the first successful sign-in was unauthorized."
+"EV-06","ev-06@example.test","Employee sets up an approved replacement laptop","Benign","The fictional employee verified the new laptop and the preceding password mistakes."
+"EV-07","ev-07@example.test","Authorized sign-in from a borrowed workstation","Benign","The fictional employee and help desk verified the workstation and the final sign-in."
+"EV-08","ev-08@example.test","Password mistakes on the usual device","Benign","The fictional employee confirmed the failures and success on their usual laptop."
+"EV-09","ev-09@example.test","Failures fall outside the rule window","Benign","The fictional employee retried later on an approved new device."
